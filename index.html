@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Biosphere is an interactive grassland ecosystem simulator for exploring ecology through experiments."
+    />
+    <meta name="theme-color" content="#F5F2EA" />
+    <title>Biosphere — Interactive Ecology Lab</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23234D3A'/%3E%3Cpath d='M9 20c0-6 5-10 14-10 0 8-4 13-10 13-2 0-4-1-4-3Z' fill='%23E8EFE2'/%3E%3Cpath d='M10 21c3-4 6-6 10-8' stroke='%23234D3A' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('biosphere-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
